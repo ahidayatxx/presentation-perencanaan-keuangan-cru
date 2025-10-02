@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategi Perencanaan Keuangan Uji Klinik untuk CRU</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            overflow: hidden;
+            height: 100vh;
+            font-size: 18px;
+        }
+
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            padding: 60px 80px;
+            background: white;
+            box-sizing: border-box;
+            overflow-y: auto;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #2a5298;
+        }
+
+        .slide-title {
+            background: #2a5298;
+            color: white;
+            padding: 25px 40px;
+            border-radius: 15px;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        h1 {
+            color: #1e3c72;
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.6em;
+            font-weight: 500;
+        }
+
+        .speaker-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .speaker-info h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .speaker-info p {
+            font-size: 1.3em;
+        }
+
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .framework-card {
+            background: #f8f9fa;
+            padding: 35px;
+            border-radius: 20px;
+            border-left: 8px solid #2a5298;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .framework-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .framework-card h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            font-weight: 600;
+        }
+
+        .framework-card ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .framework-card li {
+            padding: 12px 0;
+            color: #555;
+            line-height: 1.7;
+            font-size: 1.1em;
+        }
+
+        .framework-card li:before {
+            content: "✓ ";
+            color: #2a5298;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 1.2em;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.3em;
+            line-height: 2;
+            font-weight: 500;
+        }
+
+        .criteria-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            font-size: 1.1em;
+        }
+
+        .criteria-table th {
+            background: #2a5298;
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.2em;
+        }
+
+        .criteria-table td {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.1em;
+        }
+
+        .criteria-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .goal-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 8px solid #2a5298;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .goal-card h4 {
+            color: #2a5298;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .goal-card p {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border-left: 8px solid #ffc107;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .alert-title {
+            color: #856404;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .alert-content {
+            color: #856404;
+            line-height: 1.7;
+            font-size: 1.1em;
+        }
+
+        .key-points {
+            background: #d4edda;
+            border-left: 8px solid #28a745;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .key-points h3 {
+            color: #155724;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .key-points ul {
+            list-style: none;
+        }
+
+        .key-points li {
+            color: #155724;
+            padding: 12px 0;
+            line-height: 1.7;
+            font-size: 1.1em;
+        }
+
+        .key-points li:before {
+            content: "→ ";
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 1.2em;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 20px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn {
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #1e3c72;
+            transform: translateY(-1px);
+        }
+
+        .nav-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .thank-you-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+        }
+
+        .thank-you-main {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px;
+            border-radius: 25px;
+            color: white;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .thank-you-main h1 {
+            color: white;
+            font-size: 4em;
+            margin-bottom: 25px;
+        }
+
+        .thank-you-main p {
+            font-size: 1.5em;
+            opacity: 0.95;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 8px solid #2a5298;
+        }
+
+        .contact-info h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .contact-info p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.2em;
+        }
+
+        .closing-message {
+            margin-top: 40px;
+            font-size: 1.1em;
+            color: #999;
+        }
+
+        @media (min-width: 1920px) {
+            body {
+                font-size: 20px;
+            }
+
+            .slide {
+                padding: 80px 120px;
+            }
+
+            .slide-title {
+                font-size: 3em;
+            }
+
+            h1 {
+                font-size: 3.8em;
+            }
+        }
+
+        @media (max-width: 1366px) {
+            .slide {
+                padding: 40px 60px;
+            }
+
+            .framework-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-header">
+                <h1>💰 Strategi Perencanaan Keuangan Uji Klinik</h1>
+                <p class="subtitle">untuk Clinical Research Unit (CRU)</p>
+            </div>
+
+            <div class="speaker-info">
+                <h3>📢 dr. Ahmad Hidayat, MSc, MBA</h3>
+                <p>Konsultan INA-CRC | Workshop Pengelolaan Keuangan Uji Klinik | Oktober 2025</p>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 40px; border-radius: 20px; border-left: 8px solid #2a5298;">
+                <h3 style="color: #1e3c72; margin-bottom: 30px; font-size: 1.8em; text-align: center;">🎯 Tujuan Pembelajaran</h3>
+                <div class="goals-grid">
+                    <div class="goal-card">
+                        <h4>📊 Penyusunan Budget</h4>
+                        <p>Memahami metodologi penyusunan anggaran berbasis Schedule of Events (SoE)</p>
+                    </div>
+                    <div class="goal-card">
+                        <h4>📝 Negosiasi CTA</h4>
+                        <p>Strategi negosiasi dan komponen kunci dalam Clinical Trial Agreement</p>
+                    </div>
+                    <div class="goal-card">
+                        <h4>💸 Cash Flow Management</h4>
+                        <p>Pengelolaan cash flow, kepatuhan pajak, dan manajemen risiko keuangan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Prinsip Dasar -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>🏛️</span>
+                <span>Prinsip Dasar Pengelolaan Keuangan</span>
+            </div>
+
+            <div class="framework-grid">
+                <div class="framework-card" style="border-left-color: #3498db;">
+                    <h3 style="color: #3498db;">1. Non-komersialisasi & Non-beban Partisipan</h3>
+                    <ul>
+                        <li>Seluruh biaya penelitian ditanggung sponsor</li>
+                        <li>Tidak ada pungutan kepada partisipan</li>
+                        <li>Kompensasi partisipan harus adil dan transparan</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #e74c3c;">
+                    <h3 style="color: #e74c3c;">2. Transparansi & Akuntabilitas</h3>
+                    <ul>
+                        <li>Rekam jejak digital seluruh transaksi</li>
+                        <li>Pelaporan berkala dan audit-ready</li>
+                        <li>Pemisahan dana institusi dari dana penelitian</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #27ae60;">
+                    <h3 style="color: #27ae60;">3. Kepatuhan Regulasi</h3>
+                    <ul>
+                        <li>Mengikuti ICH-GCP E6(R3)</li>
+                        <li>Mematuhi regulasi BPOM dan Kemenkes</li>
+                        <li>Kepatuhan perpajakan (PPh, PPN)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Formula Site Budget -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>🧮</span>
+                <span>Formula Site Budget</span>
+            </div>
+
+            <div class="formula-box">
+                <strong style="font-size: 1.4em;">Total Cost (Site Budget) =</strong><br>
+                Fixed Cost +<br>
+                (Variable Cost per Subject × Jumlah Partisipan) +<br>
+                Direct Cost +<br>
+                Indirect Cost (Institutional Fee) +<br>
+                Pass-through Cost
+            </div>
+
+            <div style="background: #e8f4f8; padding: 30px; border-radius: 15px; margin-top: 40px; border-left: 8px solid #0c5460;">
+                <h4 style="color: #0c5460; margin-bottom: 20px; font-size: 1.4em;">⚠️ Catatan Penting:</h4>
+                <ul style="color: #0c5460; line-height: 1.8; margin-left: 20px; font-size: 1.1em;">
+                    <li><strong>Institutional Fee</strong> dihitung dari: Direct Cost + Variable Cost (15-30%)</li>
+                    <li><strong>Fixed Cost</strong> dan <strong>Pass-through Cost</strong> TIDAK dihitung dalam basis overhead</li>
+                    <li>Untuk studi non-komersial: <strong>10-20%</strong></li>
+                    <li>Untuk studi komersial internasional: <strong>20-30%</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 4: Komponen Biaya Detail -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>📋</span>
+                <span>Komponen Biaya Detail</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin: 30px 0;">
+                <div class="framework-card" style="border-left-color: #3498db;">
+                    <h3 style="color: #3498db;">Fixed Cost (One-time)</h3>
+                    <ul>
+                        <li>Start-up fee (training, site activation)</li>
+                        <li>IRB/KEPK submission fee</li>
+                        <li>Close-out fee (archiving, final report)</li>
+                        <li>Database setup fee</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #9b59b6;">
+                    <h3 style="color: #9b59b6;">Variable Cost (Per Subject)</h3>
+                    <ul>
+                        <li>Screening, baseline, follow-up visits</li>
+                        <li>Lab, imaging, prosedur medis</li>
+                        <li>Kompensasi partisipan per kunjungan</li>
+                        <li>Screening failure rate (20-30%)</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #e67e22;">
+                    <h3 style="color: #e67e22;">Direct Cost (Operational)</h3>
+                    <ul>
+                        <li>Honorarium PI & Sub-Investigator</li>
+                        <li>Honorarium Study Coordinator</li>
+                        <li>Honorarium farmasi & perawat penelitian</li>
+                        <li>Honorarium data manager</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #27ae60;">
+                    <h3 style="color: #27ae60;">Pass-through Cost</h3>
+                    <ul>
+                        <li>Biaya kurir/logistik</li>
+                        <li>Biaya laboratorium sentral</li>
+                        <li>Biaya IT/sistem eCRF</li>
+                        <li>TIDAK dikenakan markup overhead</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Contoh Perhitungan -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>💵</span>
+                <span>Contoh Perhitungan Praktis</span>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 20px; color: white; text-align: center; margin-bottom: 30px;">
+                <h3 style="margin-bottom: 15px; font-size: 1.8em;">Studi Kasus: Uji Klinis Fase III Antihipertensi</h3>
+                <p style="font-size: 1.2em;">Target: 50 subjek | Durasi: 24 minggu | Kunjungan: 8 kali</p>
+            </div>
+
+            <table class="criteria-table">
+                <thead>
+                    <tr>
+                        <th>Komponen</th>
+                        <th>Detail</th>
+                        <th>Total (Rp)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Fixed Cost</strong></td>
+                        <td>Start-up (30jt) + KEPK (15jt) + Close-out (25jt)</td>
+                        <td><strong>70.000.000</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Variable Cost</strong></td>
+                        <td>6,45jt/subjek × 50 + Screen failure 20%</td>
+                        <td><strong>327.500.000</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Direct Cost</strong></td>
+                        <td>PI, Sub-I, Coordinator, Farmasi, Perawat, DM</td>
+                        <td><strong>385.000.000</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Institutional Fee</strong></td>
+                        <td>20% × (Variable + Direct)</td>
+                        <td><strong>142.500.000</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Pass-through</strong></td>
+                        <td>Lab sentral (80jt) + Logistik (25jt)</td>
+                        <td><strong>105.000.000</strong></td>
+                    </tr>
+                    <tr style="background: #fff3cd;">
+                        <td colspan="2"><strong>TOTAL SITE BUDGET</strong></td>
+                        <td><strong style="color: #e67e22; font-size: 1.3em;">1.030.000.000</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 6: Payment Milestones -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>📅</span>
+                <span>Payment Milestones Strategy</span>
+            </div>
+
+            <table class="criteria-table">
+                <thead>
+                    <tr>
+                        <th>Milestone</th>
+                        <th>Persentase</th>
+                        <th>Waktu Pembayaran</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Start-up</strong></td>
+                        <td>5-10%</td>
+                        <td>Setelah CTA efektif dan site activation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rekrutmen 25%</strong></td>
+                        <td>20-25%</td>
+                        <td>Setelah 25% subjek selesai last visit</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rekrutmen 50%</strong></td>
+                        <td>20-25%</td>
+                        <td>Setelah 50% subjek selesai</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rekrutmen 75%</strong></td>
+                        <td>20%</td>
+                        <td>Setelah 75% subjek selesai</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rekrutmen 100%</strong></td>
+                        <td>15-20%</td>
+                        <td>Setelah seluruh subjek selesai</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Close-out</strong></td>
+                        <td>10%</td>
+                        <td>Setelah site close-out visit</td>
+                    </tr>
+                    <tr style="background: #fff3cd;">
+                        <td><strong>Holdback</strong></td>
+                        <td>5-10%</td>
+                        <td>Setelah inspection-ready / no major finding</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert-box">
+                <div class="alert-title">💡 Tips Negosiasi:</div>
+                <div class="alert-content">
+                    <strong>• Pembayaran lebih frequent</strong> (misal per 10 subjek) untuk cash flow lebih baik<br>
+                    <strong>• Screening failure</strong> dibayar terpisah<br>
+                    <strong>• Dropout/withdraw</strong> harus jelas mekanisme pembayarannya
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Komponen Kunci CTA -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>📝</span>
+                <span>Komponen Kunci dalam CTA</span>
+            </div>
+
+            <div class="framework-grid">
+                <div class="framework-card" style="border-left-color: #3498db;">
+                    <h3 style="color: #3498db;">1. Skema Pembayaran</h3>
+                    <ul>
+                        <li>Payment milestones yang jelas</li>
+                        <li>Timeline pembayaran (Net 30/45 days)</li>
+                        <li>Mekanisme invoice dan dokumentasi</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #e74c3c;">
+                    <h3 style="color: #e74c3c;">2. Kompensasi Partisipan</h3>
+                    <ul>
+                        <li>Besaran per kunjungan (harus KEPK approved)</li>
+                        <li>Mekanisme pembayaran (tunai/transfer)</li>
+                        <li>Kompensasi prosedur invasif tambahan</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #27ae60;">
+                    <h3 style="color: #27ae60;">3. Institutional Fee/Overhead</h3>
+                    <ul>
+                        <li>Jelaskan penggunaan institutional fee</li>
+                        <li>Overhead TIDAK untuk pass-through cost</li>
+                        <li>Persentase sesuai standar institusi</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #9b59b6;">
+                    <h3 style="color: #9b59b6;">4. Pajak & Kewajiban Fiskal</h3>
+                    <ul>
+                        <li>Withholding tax (PPh 21/23)</li>
+                        <li>PPN 11% (jika site adalah PKP)</li>
+                        <li>Dokumentasi pajak lengkap</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #f39c12;">
+                    <h3 style="color: #f39c12;">5. IP & Publikasi Rights</h3>
+                    <ul>
+                        <li>Sponsor owns data & IP produk</li>
+                        <li>PI hak publikasi setelah embargo (12-24 bulan)</li>
+                        <li>Review draft publikasi oleh sponsor</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Asuransi & Kompensasi Cedera -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>🛡️</span>
+                <span>Asuransi & Kompensasi Cedera Penelitian</span>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); padding: 40px; border-radius: 20px; color: white; text-align: center; margin-bottom: 40px;">
+                <h3 style="margin-bottom: 20px; font-size: 2.2em; font-weight: 600;">Klausul Kritis dalam CTA</h3>
+                <p style="font-size: 1.4em; opacity: 0.95; font-style: italic;">Sponsor WAJIB menyediakan asuransi SEBELUM studi dimulai</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-bottom: 40px;">
+                <div style="background: #f8f9fa; padding: 35px; border-radius: 20px; border-left: 8px solid #3498db;">
+                    <h3 style="color: #2980b9; margin-bottom: 25px; font-size: 1.6em; font-weight: 600;">📋 Cakupan Minimal Asuransi</h3>
+                    <ul style="list-style: none; padding-left: 0; line-height: 2; font-size: 1.1em; color: #2c3e50;">
+                        <li style="margin-bottom: 12px;"><strong style="color: #27ae60;">✓</strong> Adverse events terkait produk investigasi</li>
+                        <li style="margin-bottom: 12px;"><strong style="color: #27ae60;">✓</strong> Prosedur penelitian yang invasif</li>
+                        <li style="margin-bottom: 12px;"><strong style="color: #27ae60;">✓</strong> Komplikasi berkaitan dengan protokol</li>
+                    </ul>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 35px; border-radius: 20px; border-left: 8px solid #e67e22;">
+                    <h3 style="color: #d35400; margin-bottom: 25px; font-size: 1.6em; font-weight: 600;">⚖️ Kausalitas Assessment</h3>
+                    <ul style="list-style: none; padding-left: 0; line-height: 2; font-size: 1.1em; color: #2c3e50;">
+                        <li style="margin-bottom: 12px;"><strong style="color: #e67e22;">→</strong> PI, tim medis independen, atau sponsor</li>
+                        <li style="margin-bottom: 12px;"><strong style="color: #e67e22;">→</strong> Prosedur jika ada disagreement</li>
+                        <li style="margin-bottom: 12px;"><strong style="color: #e67e22;">→</strong> Rujukan: WHO-UMC, Naranjo Algorithm</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <div class="alert-title">⚠️ Tanggung Jawab di Luar Asuransi:</div>
+                <div class="alert-content">
+                    <strong>• Cedera akibat kelalaian investigator/institusi:</strong> Tanggung jawab site<br>
+                    <strong>• Cedera akibat natural history disease:</strong> Sistem jaminan kesehatan subjek (BPJS, dll)<br>
+                    <strong>• Mekanisme klaim:</strong> Harus jelas (dokumen, timeline, approval)
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Cash Flow Management -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>💸</span>
+                <span>Manajemen Cash Flow</span>
+            </div>
+
+            <div class="framework-grid">
+                <div class="framework-card" style="border-left-color: #3498db;">
+                    <h3 style="color: #3498db;">1. Sistem Penerimaan Dana</h3>
+                    <ul>
+                        <li>Dana WAJIB ke rekening institusi resmi</li>
+                        <li>DILARANG transfer ke rekening individu</li>
+                        <li>Pisahkan dari dana operasional RS</li>
+                        <li>Tracking system untuk milestone vs payment</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #27ae60;">
+                    <h3 style="color: #27ae60;">2. Mekanisme Pencairan Internal</h3>
+                    <ul>
+                        <li>PI/CRU ajukan pencairan dengan dokumen lengkap</li>
+                        <li>Verifikasi oleh bagian keuangan RS</li>
+                        <li>Approval berlapis (CRU → Direktur → Keuangan)</li>
+                        <li>Dokumentasi dan pelaporan wajib</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #e74c3c;">
+                    <h3 style="color: #e74c3c;">3. Frekuensi Pencairan</h3>
+                    <ul>
+                        <li>Per milestone: untuk enrollment lambat</li>
+                        <li>Bulanan: lebih baik untuk cash flow tim</li>
+                        <li>Per quarter: kurangi beban administrasi</li>
+                        <li>Rekomendasi: Bulanan untuk honorarium, per milestone untuk institutional fee</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #9b59b6;">
+                    <h3 style="color: #9b59b6;">4. Kompensasi Partisipan</h3>
+                    <ul>
+                        <li>Tunai di site (praktis, butuh safe box)</li>
+                        <li>Transfer bank (auditabel, butuh rekening)</li>
+                        <li>Voucher/gift card (hindari isu pajak)</li>
+                        <li>Tanda terima bermaterai wajib</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Kepatuhan Pajak -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>🧾</span>
+                <span>Kepatuhan Pajak & Pelaporan</span>
+            </div>
+
+            <table class="criteria-table">
+                <thead>
+                    <tr>
+                        <th>Jenis Penerima</th>
+                        <th>Jenis Pajak</th>
+                        <th>Rate</th>
+                        <th>Kewajiban Potong</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tenaga kesehatan (PI, Sub-I, Perawat)</td>
+                        <td>PPh 21</td>
+                        <td>Progresif (5%-35%)</td>
+                        <td>Site sebagai pemotong</td>
+                    </tr>
+                    <tr>
+                        <td>Institusi (RS/Universitas)</td>
+                        <td>PPh 23</td>
+                        <td>2% (jika bukan PKP)</td>
+                        <td>Sponsor sebagai pemotong</td>
+                    </tr>
+                    <tr>
+                        <td>Site adalah PKP</td>
+                        <td>PPN</td>
+                        <td>11%</td>
+                        <td>Dapat ditagihkan ke sponsor</td>
+                    </tr>
+                    <tr style="background: #fff3cd;">
+                        <td>Partisipan penelitian*</td>
+                        <td>PPh 21?</td>
+                        <td>Tergantung nominal</td>
+                        <td>Konsultasi tax advisor</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert-box">
+                <div class="alert-title">⚠️ Catatan Penting Kompensasi Partisipan:</div>
+                <div class="alert-content">
+                    Kompensasi partisipan umumnya dikategorikan sebagai <strong>reimbursement</strong> (penggantian biaya), bukan penghasilan, sehingga tidak dikenakan pajak. Namun, jika nominalnya signifikan atau lump sum, dapat dikategorikan sebagai hadiah dan dikenakan PPh 21. <strong>WAJIB konsultasi dengan tax advisor institusi.</strong>
+                </div>
+            </div>
+
+            <div class="key-points">
+                <h3>📋 Dokumentasi & Audit Trail Wajib:</h3>
+                <ul>
+                    <li>Clinical Trial Agreement yang sudah ditandatangani</li>
+                    <li>Semua invoice, kuitansi, dan bukti transfer</li>
+                    <li>Daftar penerima honorarium + bukti potong pajak</li>
+                    <li>Log kompensasi partisipan</li>
+                    <li>Laporan penggunaan dana per periode</li>
+                    <li>Simpan minimal 5 tahun untuk audit</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 11: Manajemen Risiko -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>⚠️</span>
+                <span>Manajemen Risiko Keuangan</span>
+            </div>
+
+            <table class="criteria-table">
+                <thead>
+                    <tr>
+                        <th>Risiko</th>
+                        <th>Dampak</th>
+                        <th>Strategi Mitigasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Sponsor delay payment</strong></td>
+                        <td>Cash flow issue, demotivasi tim</td>
+                        <td>Negosiasi advance payment, monitor milestone ketat, komunikasi proaktif</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Screening failure tinggi</strong></td>
+                        <td>Budget underperform</td>
+                        <td>Negosiasi screen failure payment terpisah, pre-screening informal</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Subject dropout tinggi</strong></td>
+                        <td>Revenue loss</td>
+                        <td>CTA jelas atur pro-rata dropout, strategi retention kuat</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Perubahan protokol signifikan</strong></td>
+                        <td>Biaya tambahan tak terkompensasi</td>
+                        <td>Amendment CTA dengan budget adjustment, dokumentasi extra work</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Audit major finding</strong></td>
+                        <td>Holdback 5-10% tidak dicairkan</td>
+                        <td>Quality assurance ketat, internal audit berkala, GCP training berulang</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pajak tidak diperhitungkan</strong></td>
+                        <td>Kekurangan dana bayar pajak</td>
+                        <td>Konsultasi tax advisor sejak awal, sisihkan dana pajak</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="key-points">
+                <h3>🛡️ Strategi Kontingensi:</h3>
+                <ul>
+                    <li>Sisihkan 5-10% contingency fund untuk keperluan tak terduga</li>
+                    <li>Diversifikasi: jangan bergantung pada satu sponsor/studi saja</li>
+                    <li>Eskalasi: jika delay payment >60 hari, eskalasi ke manajemen RS dan INA-CRC</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 12: KPIs -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>📊</span>
+                <span>KPIs Pengelolaan Keuangan</span>
+            </div>
+
+            <div style="margin-bottom: 40px;">
+                <h3 style="color: #1e3c72; font-size: 1.8em; margin-bottom: 20px; text-align: center;">KPI Operasional</h3>
+                <table class="criteria-table">
+                    <thead>
+                        <tr>
+                            <th>KPI</th>
+                            <th>Target</th>
+                            <th>Frekuensi Monitoring</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Budget vs Actual Variance</td>
+                            <td>&lt;10%</td>
+                            <td>Bulanan</td>
+                        </tr>
+                        <tr>
+                            <td>Invoice Payment Cycle Time</td>
+                            <td>&lt;45 hari</td>
+                            <td>Per invoice</td>
+                        </tr>
+                        <tr>
+                            <td>Cost per Enrolled Subject</td>
+                            <td>Sesuai budget CTA</td>
+                            <td>Per quarter</td>
+                        </tr>
+                        <tr>
+                            <td>Institutional Fee Collection Rate</td>
+                            <td>100%</td>
+                            <td>Per milestone</td>
+                        </tr>
+                        <tr>
+                            <td>Tax Compliance Rate</td>
+                            <td>100% (no penalties)</td>
+                            <td>Tahunan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div>
+                <h3 style="color: #1e3c72; font-size: 1.8em; margin-bottom: 20px; text-align: center;">KPI Strategis</h3>
+                <table class="criteria-table">
+                    <thead>
+                        <tr>
+                            <th>KPI</th>
+                            <th>Target</th>
+                            <th>Frekuensi Monitoring</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Profitability per Study</td>
+                            <td>Positive margin</td>
+                            <td>End of study</td>
+                        </tr>
+                        <tr>
+                            <td>Institutional Fee as % of Total Revenue</td>
+                            <td>15-25%</td>
+                            <td>Per studi</td>
+                        </tr>
+                        <tr>
+                            <td>Sponsor Payment Delay Rate</td>
+                            <td>&lt;20%</td>
+                            <td>Quarterly</td>
+                        </tr>
+                        <tr>
+                            <td>CRU Financial Sustainability Index</td>
+                            <td>&gt;30%</td>
+                            <td>Tahunan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 13: Roadmap -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>🚀</span>
+                <span>Roadmap Implementasi</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin: 30px 0;">
+                <!-- Fase 1 -->
+                <div style="background: white; padding: 30px; border-radius: 15px; border-left: 8px solid #3498db; box-shadow: 0 6px 20px rgba(0,0,0,0.1);">
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <div style="background: #3498db; color: white; padding: 10px 20px; border-radius: 20px; font-weight: bold; font-size: 1.2em; display: inline-block;">Fase 1</div>
+                        <h4 style="color: #3498db; margin: 15px 0 0 0; font-size: 1.4em; font-weight: 600;">Bulan 1-3</h4>
+                        <p style="color: #7f8c8d; font-size: 1.1em; margin-top: 5px;">Persiapan Fondasi</p>
+                    </div>
+                    <div style="color: #2c3e50; font-size: 1.05em; line-height: 1.7;">
+                        <div style="margin-bottom: 10px;">✓ Template standar (budget, CTA, invoice)</div>
+                        <div style="margin-bottom: 10px;">✓ Tetapkan tarif penelitian RS</div>
+                        <div style="margin-bottom: 10px;">✓ Sosialisasi internal tim CRU</div>
+                        <div>✓ Workshop financial planning</div>
+                    </div>
+                </div>
+
+                <!-- Fase 2 -->
+                <div style="background: white; padding: 30px; border-radius: 15px; border-left: 8px solid #27ae60; box-shadow: 0 6px 20px rgba(0,0,0,0.1);">
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <div style="background: #27ae60; color: white; padding: 10px 20px; border-radius: 20px; font-weight: bold; font-size: 1.2em; display: inline-block;">Fase 2</div>
+                        <h4 style="color: #27ae60; margin: 15px 0 0 0; font-size: 1.4em; font-weight: 600;">Bulan 4-6</h4>
+                        <p style="color: #7f8c8d; font-size: 1.1em; margin-top: 5px;">Implementasi Sistem</p>
+                    </div>
+                    <div style="color: #2c3e50; font-size: 1.05em; line-height: 1.7;">
+                        <div style="margin-bottom: 10px;">✓ Dashboard monitoring (Excel/Sheets)</div>
+                        <div style="margin-bottom: 10px;">✓ SOP keuangan CRU lengkap</div>
+                        <div style="margin-bottom: 10px;">✓ Pilot project 1-2 studi</div>
+                        <div>✓ Kemitraan dengan SMO (jika perlu)</div>
+                    </div>
+                </div>
+
+                <!-- Fase 3 -->
+                <div style="background: white; padding: 30px; border-radius: 15px; border-left: 8px solid #e74c3c; box-shadow: 0 6px 20px rgba(0,0,0,0.1);">
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <div style="background: #e74c3c; color: white; padding: 10px 20px; border-radius: 20px; font-weight: bold; font-size: 1.2em; display: inline-block;">Fase 3</div>
+                        <h4 style="color: #e74c3c; margin: 15px 0 0 0; font-size: 1.4em; font-weight: 600;">Bulan 7-12</h4>
+                        <p style="color: #7f8c8d; font-size: 1.1em; margin-top: 5px;">Optimalisasi</p>
+                    </div>
+                    <div style="color: #2c3e50; font-size: 1.05em; line-height: 1.7;">
+                        <div style="margin-bottom: 10px;">✓ Upgrade ke CTMS dengan modul keuangan</div>
+                        <div style="margin-bottom: 10px;">✓ Rekrut dedicated finance manager</div>
+                        <div style="margin-bottom: 10px;">✓ Review KPI & continuous improvement</div>
+                        <div>✓ Ekspansi portfolio studi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-points">
+                <h3>🎯 Quick Wins Priority:</h3>
+                <ul>
+                    <li>Standarisasi template dan tools (segera implementasi)</li>
+                    <li>Penetapan tarif penelitian resmi (dapatkan approval manajemen)</li>
+                    <li>Perkuat koordinasi internal (CRU, keuangan, legal RS)</li>
+                    <li>Capacity building tim CRU (training financial planning & negosiasi)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14: Antisipasi Regulasi -->
+        <div class="slide">
+            <div class="slide-title">
+                <span>🔮</span>
+                <span>Antisipasi Regulasi INA-CRC</span>
+            </div>
+
+            <div class="framework-grid">
+                <div class="framework-card" style="border-left-color: #3498db;">
+                    <h3 style="color: #3498db;">1. Standardisasi Tarif Nasional</h3>
+                    <ul>
+                        <li>INA-CRC dapat terbitkan pedoman tarif standar</li>
+                        <li>Dokumentasikan cost structure detail RS</li>
+                        <li>Siapkan justifikasi untuk perbedaan tarif</li>
+                        <li>Monitor update dari INA-CRC secara aktif</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #e74c3c;">
+                    <h3 style="color: #e74c3c;">2. Transparansi & Pelaporan</h3>
+                    <ul>
+                        <li>Pelaporan aspek finansial ke INA-CRR</li>
+                        <li>Bangun sistem pelaporan yang robust</li>
+                        <li>Standardisasi format pelaporan</li>
+                        <li>Audit internal berkala untuk akurasi data</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #27ae60;">
+                    <h3 style="color: #27ae60;">3. Regulasi Institutional Fee</h3>
+                    <ul>
+                        <li>Kemungkinan pembatasan maksimal 25-30%</li>
+                        <li>Dokumentasi penggunaan institutional fee</li>
+                        <li>Laporan tahunan untuk transparansi</li>
+                        <li>Explore alternatif revenue stream</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #9b59b6;">
+                    <h3 style="color: #9b59b6;">4. Perlindungan Partisipan</h3>
+                    <ul>
+                        <li>Standar minimal kompensasi partisipan</li>
+                        <li>Kewajiban minimum coverage asuransi</li>
+                        <li>Review dan update ICF yang jelas</li>
+                        <li>Kerjasama dengan insurance provider</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card" style="border-left-color: #f39c12;">
+                    <h3 style="color: #f39c12;">5. Integrasi Sistem Nasional</h3>
+                    <ul>
+                        <li>Integrasi dengan SIKN atau sistem perpajakan</li>
+                        <li>Digitalisasi penuh (format interoperable)</li>
+                        <li>Tax planning yang proper sejak awal</li>
+                        <li>Kolaborasi dengan IT department RS</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Thank You -->
+        <div class="slide">
+            <div class="thank-you-content">
+                <div class="thank-you-main">
+                    <h1>🙏 Terima Kasih</h1>
+                    <p>Membangun CRU yang Sustainable secara Finansial</p>
+                </div>
+
+                <div class="contact-info">
+                    <h3>📋 Kesimpulan & Rekomendasi</h3>
+                    <p>
+                        <strong style="color: #2a5298; font-size: 1.3em;">Pengelolaan keuangan uji klinik yang baik bukan hanya soal compliance dan efisiensi,</strong><br>
+                        tetapi juga tentang <strong>membangun trust dengan sponsor</strong>, <strong>melindungi partisipan</strong>,<br>
+                        dan <strong>memastikan sustainability CRU jangka panjang.</strong>
+                    </p>
+                </div>
+
+                <div style="background: #fff3cd; padding: 30px; border-radius: 15px; border-left: 8px solid #f39c12; margin-top: 30px;">
+                    <h4 style="color: #856404; margin-bottom: 15px; font-size: 1.4em; text-align: center;">💡 Pesan Kunci</h4>
+                    <p style="color: #856404; font-size: 1.15em; line-height: 1.8; text-align: center;">
+                        CRU yang <strong>proaktif mempersiapkan sistem dan prosedur keuangan yang robust</strong><br>
+                        akan memiliki <strong style="color: #e67e22;">competitive advantage</strong> dalam menarik sponsor<br>
+                        dan menjalankan studi berkualitas tinggi.
+                    </p>
+                </div>
+
+                <div class="closing-message">
+                    <p>🎯 <em>Implementasikan strategi ini secara bertahap, mulai dari quick wins, evaluasi berkala, dan terus perbaiki berdasarkan feedback dan perkembangan regulasi</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◀ Prev</button>
+        <span class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">15</span>
+        </span>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next ▶</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+
+            document.getElementById('currentSlide').textContent = index + 1;
+
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+
+            slides[index].scrollTop = 0;
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            switch(e.key) {
+                case 'ArrowLeft':
+                case 'ArrowUp':
+                    changeSlide(-1);
+                    e.preventDefault();
+                    break;
+                case 'ArrowRight':
+                case 'ArrowDown':
+                case ' ':
+                    changeSlide(1);
+                    e.preventDefault();
+                    break;
+                case 'Home':
+                    currentSlideIndex = 0;
+                    showSlide(currentSlideIndex);
+                    e.preventDefault();
+                    break;
+                case 'End':
+                    currentSlideIndex = totalSlides - 1;
+                    showSlide(currentSlideIndex);
+                    e.preventDefault();
+                    break;
+            }
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    changeSlide(1);
+                } else {
+                    changeSlide(-1);
+                }
+            }
+        }
+
+        showSlide(0);
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F11') {
+                e.preventDefault();
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
